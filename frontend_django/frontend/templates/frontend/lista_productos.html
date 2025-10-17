@@ -15,6 +15,11 @@
     <h1>Inventario de Productos</h1>
 
     {% if productos %}
+
+        <a href="/crear" style="display:block; text-align:center; margin-bottom:15px; font-weight:bold; color:white; background:#28a745; padding:10px; border-radius:6px; text-decoration:none; width:200px; margin:auto;">
+        + Agregar Producto
+        </a>
+
         <table>
             <tr>
                 <th>ID</th>
@@ -24,6 +29,7 @@
                 <th>Precio</th>
                 <th>Stock</th>
                 <th>Vencimiento</th>
+                <th>Acciones</th>
             </tr>
             {% for p in productos %}
             <tr>
@@ -34,9 +40,15 @@
                 <td>{{ p.precio }}</td>
                 <td>{{ p.stock }}</td>
                 <td>{{ p.vencimiento }}</td>
+                <td>
+                    <a href="/editar/{{ p.id }}" style="color:white; background:#ffc107; padding:5px 10px; border-radius:4px; text-decoration:none;">Editar</a>
+                    <a href="/eliminar/{{ p.id }}" style="color:white; background:#dc3545; padding:5px 10px; border-radius:4px; text-decoration:none;"
+                    onclick="return confirm('¿Seguro que deseas eliminar este producto?')">Eliminar</a>
+                </td>
             </tr>
             {% endfor %}
         </table>
+
     {% else %}
         <p style="text-align:center;">No hay productos disponibles.</p>
     {% endif %}
