@@ -1,0 +1,11 @@
+[
+    {
+        "nombre": "Leche deslactosada",
+        "categoria": "L\u00e1cteos",
+        "descripcion": "1 litro",
+        "precio": 15.5,
+        "stock": 25,
+        "vencimiento": "2025-12-31",
+        "id": 1
+    }
+]
